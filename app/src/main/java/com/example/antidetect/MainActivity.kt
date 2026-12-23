@@ -38,12 +38,6 @@ class MainActivity : AppCompatActivity() {
             .aboutConfigEnabled(true)                       // нужно для prefs
             .consoleOutput(true)                            // отладка
             .remoteDebuggingEnabled(false)                  // выключаем для безопасности
-            // Отключаем утечки, которые не перекрывает JS-инъекция
-            .preferences(mapOf(
-                "media.peerconnection.enabled" to false,     // WebRTC off
-                "privacy.resistFingerprinting" to true,      // базовый RFP Firefox
-                "privacy.trackingprotection.enabled" to true
-            ))
             .build()
 
         val runtime = GeckoRuntime.create(applicationContext, runtimeSettings)
